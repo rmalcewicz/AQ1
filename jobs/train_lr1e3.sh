@@ -7,12 +7,11 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=120G
 #SBATCH --time=08:00:00
-#SBATCH --account=project_465003017
-#SBATCH --output=/scratch/project_465003017/aq1_decoder/logs/train_lr1e3_%j.log
+#SBATCH --output=logs/train_lr1e3_%j.log
 
 module purge
 module use /appl/local/csc/modulefiles
 module load pytorch/2.7
-export PYTHONPATH=/scratch/project_465003017/aq1_decoder/packages:$PYTHONPATH
-cd /scratch/project_465003017/aq1_decoder
+export PYTHONPATH=$PWD/packages:$PYTHONPATH
+cd "$SLURM_SUBMIT_DIR"
 python3 train.py --data data/d3_zbasis_full.h5 --lr 1e-3 --epochs 50 --run_name lr1e3

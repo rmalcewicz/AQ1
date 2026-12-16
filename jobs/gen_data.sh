@@ -5,14 +5,13 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
-#SBATCH --account=project_465003017
-#SBATCH --output=/scratch/project_465003017/aq1_decoder/logs/gen_data_%j.log
+#SBATCH --output=logs/gen_data_%j.log
 
 module purge
 module use /appl/local/csc/modulefiles
 module load pytorch/2.7
 
-export PYTHONPATH=/scratch/project_465003017/aq1_decoder/packages:$PYTHONPATH
+export PYTHONPATH=$PWD/packages:$PYTHONPATH
 
-cd /scratch/project_465003017/aq1_decoder
+cd "$SLURM_SUBMIT_DIR"
 python3 generate_data.py

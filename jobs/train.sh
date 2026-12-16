@@ -16,9 +16,8 @@
 
 #SBATCH --time=24:00:00
 
-#SBATCH --account=project_465003017
 
-#SBATCH --output=/scratch/project_465003017/aq1_decoder/logs/train_%j.log
+#SBATCH --output=logs/train_%j.log
 
 
 
@@ -30,11 +29,11 @@ module load pytorch/2.7
 
 
 
-export PYTHONPATH=/scratch/project_465003017/aq1_decoder/packages:$PYTHONPATH
+export PYTHONPATH=$PWD/packages:$PYTHONPATH
 
 
 
-cd /scratch/project_465003017/aq1_decoder
+cd "$SLURM_SUBMIT_DIR"
 
 python3 train.py
 

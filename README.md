@@ -7,7 +7,6 @@ syndrome data and finetuned on real IQM Emerald hardware.
 ## Status
 
 Training complete on LUMI supercomputer (AMD MI250X GPUs).
-See the accompanying paper for results.
 
 ## Architecture
 
@@ -19,7 +18,6 @@ Recurrent transformer decoder: StabilizerEmbedding → SyndromeTransformer → G
 
 - Tier 1: Uniform Stim pretraining (60M samples)
 - Tier 2: Emerald-calibrated Stim (10M samples)
-- Tier 3: Real IQM Emerald finetuning (220k shots)
 
 ## Hardware
 
@@ -71,3 +69,11 @@ iqm-client  # for fetch_iqm_calibration.py only
 ## SLURM jobs (LUMI)
 
 Job scripts are in `jobs/`. Update `--account` to your project ID before submitting.
+
+## Team and roles
+Winner of the IQM challenge at Quantum Hack Junction 2026, team of three with equal contribution: Kavy Upadhyay, Casimir Rönnlöf and Rafał Malcewicz. The hardware pipeline, qubit placement and Emerald data collection are in [Quantum-ECC](https://github.com/ItsSypher/Quantum-ECC). This repo is the neural decoder: data generation, model, training on LUMI and fine-tuning code.
+
+## Status and limitations
+- Pretraining on Stim-simulated data (tiers 1 and 2) is reproducible with the scripts in `jobs/`.
+- Fine-tuning on real Emerald shots was run but did not improve the results. Suspected cause: too little real data (untested). The real-shot dataset was kept locally and is no longer available, so this step cannot be reproduced from this repo.
+- No decoder-vs-PyMatching comparison is reported here.
